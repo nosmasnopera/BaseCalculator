@@ -8,7 +8,7 @@ using System.Collections.ObjectModel;
 using BaseCalculator.Models;
 
 namespace BaseCalculator.ViewModels;
-
+//main
 public class MainViewModel : BaseViewModel
 {
     private string _inputValue = string.Empty;

@@ -24,7 +24,7 @@ public class BooleanToVisibilityConverter : IValueConverter
             ? Visibility.Visible
             : Visibility.Collapsed;
     }
-
+    //converter
     public object ConvertBack(
         object value,
         Type targetType,
