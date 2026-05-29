@@ -10,7 +10,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 using BaseCalculator.ViewModels;
-
+//mainWindow
 namespace BaseCalculator;
 
 public partial class MainWindow : Window
