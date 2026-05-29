@@ -9,7 +9,7 @@ using System.Windows;
 using System.Windows.Data;
 
 namespace BaseCalculator.Converters;
-
+//convert
 public class BooleanToVisibilityConverter : IValueConverter
 {
     public object Convert(
