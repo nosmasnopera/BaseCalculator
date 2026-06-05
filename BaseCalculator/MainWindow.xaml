@@ -84,7 +84,8 @@
         <Button Grid.Row="2"
                 Height="35"
                 Content="Конвертировать"
-                Margin="0,0,0,15"/>
+                Margin="0,0,0,15"
+                Command="{Binding ConvertCommand}"/>
 
         <StackPanel Grid.Row="3">
 

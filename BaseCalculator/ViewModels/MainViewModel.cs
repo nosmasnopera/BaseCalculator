@@ -7,6 +7,11 @@ using System.Threading.Tasks;
 using System.Collections.ObjectModel;
 using BaseCalculator.Models;
 
+using System.Windows.Input;
+using BaseCalculator.Commands;
+using BaseCalculator.Models;
+using BaseCalculator.Services;
+
 namespace BaseCalculator.ViewModels;
 
 public class MainViewModel : BaseViewModel
@@ -81,4 +86,47 @@ public class MainViewModel : BaseViewModel
         10,
         16
     ];
+
+
+
+private readonly ConverterService _converterService;
+
+
+    public MainViewModel()
+    {
+        _converterService = new ConverterService();
+
+        ConvertCommand =
+            new RelayCommand(_ => ConvertNumber());
+    }
+
+
+    public ICommand ConvertCommand { get; }
+
+
+    private void ConvertNumber()
+    {
+        try
+        {
+            Result =
+                _converterService.Convert(
+                    InputValue,
+                    FromBase,
+                    ToBase);
+
+            History.Add(
+                new CalculationRecord
+                {
+                    InputValue = InputValue,
+                    FromBase = FromBase,
+                    ToBase = ToBase,
+                    Result = Result
+                });
+        }
+        catch
+        {
+            Result = "Ошибка";
+        }
+    }
 }
+
