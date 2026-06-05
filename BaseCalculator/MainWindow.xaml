@@ -28,6 +28,8 @@
 
         </Grid.RowDefinitions>
 
+        <!-- Ввод числа -->
+
         <StackPanel Grid.Row="0">
 
             <TextBlock
@@ -38,9 +40,11 @@
                 Height="30"
                 Margin="0,5,0,15"
                 Text="{Binding InputValue,
-                       UpdateSourceTrigger=PropertyChanged}"/>
+                               UpdateSourceTrigger=PropertyChanged}"/>
 
         </StackPanel>
+
+        <!-- Выбор систем счисления -->
 
         <Grid Grid.Row="1">
 
@@ -81,16 +85,43 @@
 
         </Grid>
 
-        <Button Grid.Row="2"
+        <!-- Кнопки -->
+
+        <StackPanel Grid.Row="2">
+
+            <Button
                 Height="35"
+                Margin="0,0,0,10"
                 Content="Конвертировать"
-                Margin="0,0,0,15"/>
+                Command="{Binding ConvertCommand}"/>
+
+            <StackPanel Orientation="Horizontal">
+
+                <Button
+                    Width="120"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Content="Сохранить"
+                    Command="{Binding SaveCommand}"/>
+
+                <Button
+                    Width="120"
+                    Height="35"
+                    Content="Загрузить"
+                    Command="{Binding LoadCommand}"/>
+
+            </StackPanel>
+
+        </StackPanel>
+
+        <!-- Результат -->
 
         <StackPanel Grid.Row="3">
 
             <TextBlock
                 Text="Результат:"
-                FontWeight="Bold"/>
+                FontWeight="Bold"
+                Margin="0,15,0,0"/>
 
             <TextBox
                 Height="30"
@@ -102,9 +133,11 @@
                 Height="20"
                 IsIndeterminate="True"
                 Visibility="{Binding IsLoading,
-                             Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                     Converter={StaticResource BoolToVisibilityConverter}}"/>
 
         </StackPanel>
+
+        <!-- История -->
 
         <GroupBox Grid.Row="4"
                   Header="История вычислений"
@@ -119,7 +152,9 @@
                         <GridViewColumn
                             Header="Число"
                             Width="150"
-                            DisplayMemberBinding="{Binding InputValue}"/>
+
+
+DisplayMemberBinding="{Binding InputValue}"/>
 
                         <GridViewColumn
                             Header="Из"
@@ -146,7 +181,7 @@
 
     </Grid>
 
-    </Window>
+</Window>
 
 
 
