@@ -12,6 +12,9 @@ using BaseCalculator.Commands;
 using BaseCalculator.Models;
 using BaseCalculator.Services;
 
+using BaseCalculator.Services;
+using System.Windows.Input;
+
 namespace BaseCalculator.ViewModels;
 
 public class MainViewModel : BaseViewModel
@@ -89,7 +92,7 @@ public class MainViewModel : BaseViewModel
 
 
 
-private readonly ConverterService _converterService;
+    private readonly ConverterService _converterService;
 
 
     public MainViewModel()
@@ -98,6 +101,14 @@ private readonly ConverterService _converterService;
 
         ConvertCommand =
             new RelayCommand(_ => ConvertNumber());
+
+        _fileService = new FileService();
+
+        SaveCommand =
+            new RelayCommand(async _ => await SaveAsync());
+
+        LoadCommand =
+            new RelayCommand(async _ => await LoadAsync());
     }
 
 
@@ -128,5 +139,55 @@ private readonly ConverterService _converterService;
             Result = "Ошибка";
         }
     }
-}
 
+
+    private readonly FileService _fileService;
+
+    public ICommand SaveCommand { get; }
+
+    public ICommand LoadCommand { get; }
+
+
+private async Task SaveAsync()
+    {
+        IsLoading = true;
+
+        try
+        {
+            await Task.Delay(1500);
+
+            await _fileService.SaveAsync(
+                History,
+                "history.json");
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
+    private async Task LoadAsync()
+    {
+        IsLoading = true;
+
+        try
+        {
+            await Task.Delay(1500);
+
+            var records =
+                await _fileService.LoadAsync(
+                    "history.json");
+
+            History.Clear();
+
+            foreach (var record in records)
+            {
+                History.Add(record);
+            }
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+}
